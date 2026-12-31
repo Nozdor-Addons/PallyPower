@@ -690,7 +690,7 @@ function PallyPower:NeedsBuff(class, test, playerName)
 	end
 
 	if self.opt.smartbuffs then
-		-- no wisdom for warriors, rogues, DKs and DHs
+		-- no wisdom for warriors, rogues, DKs, DHs
 		if (class == 1 or class == 2 or class == 10 or class == 12) and test == 1 then
 			return false
 		end
@@ -2590,6 +2590,7 @@ function PallyPower:AutoAssignBlessings()
 	PallyPower:SelectBuffsByClass(pallycount, 10, {3, 2, 4}) 	-- dk
 	PallyPower:SelectBuffsByClass(pallycount, 11, {3, 2, 1, 4}) -- pets
 	PallyPower:SelectBuffsByClass(pallycount, 12, {3, 2, 4}) 	-- dh
+	PallyPower:SelectBuffsByClass(pallycount, 13, {3, 2, 1, 4}) -- monk
 end
 
 function PallyPower:SelectBuffsByClass(pallycount, class, prioritylist)
